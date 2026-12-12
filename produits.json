@@ -1,0 +1,336 @@
+{
+  "version": 3,
+  "currency": "EUR",
+  "whatsapp": "06 96 05 83 25",
+  "products": [
+    {
+      "name": "Pack Découverte",
+      "category": "Offres",
+      "description": "Routine minceur simple + accompagnement pour bien commencer.",
+      "image": "images/produits/pack-decouverte.svg",
+      "priceLabel": "77,77 €",
+      "nouveau": true
+    },
+    {
+      "name": "Gamme Ventre Plat",
+      "category": "Offres",
+      "description": "Liquide purgatif 1 L, gélules minceur et crème chauffante, en 3 étapes.",
+      "image": "images/produits/gamme-ventre-plat.svg",
+      "priceLabel": "145,90 €",
+      "nouveau": true
+    },
+    {
+      "name": "Flat Tummy Garcinia Cambogia",
+      "category": "Minceur",
+      "description": "Detox, coupe faim, minceur, perte de poids, action rapide, brûle graisse. Dosage : 60 comprimés.",
+      "image": "images/produits/flat-tummy.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "7 Days Slim Plus Fat Burner",
+      "category": "Minceur",
+      "description": "Brûle graisse 7 jours, detox, Fast Healthy Detox. Dosage : 60 comprimés.",
+      "image": "images/produits/7-days-slim-plus.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Kit 14 Day Slim + Hot Cream",
+      "category": "Minceur",
+      "description": "Capsules 14 Day Slim 400 mg / 60 capsules et crème amincissante Hot Cream 100 ml. Programme de 14 jours.",
+      "image": "images/produits/kit-14-day-slim.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Boisson Slim Fast verte",
+      "category": "Minceur",
+      "description": "Boisson liquide minceur à base de plantes, détox naturelle, santé digestive, stimule le métabolisme.",
+      "image": "images/produits/slim-fast-verte.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Boisson Slim Fast rouge hibiscus",
+      "category": "Minceur",
+      "description": "Version rouge à l'hibiscus / bissap, à base de plantes, détox naturelle et santé digestive.",
+      "image": "images/produits/slim-fast-rouge.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Bissap Slimming Powder 150 g",
+      "category": "Minceur",
+      "description": "100 % naturel : ballonnements, ventre plus plat, affine le haut du corps, digestion. 1/2 cuillère par jour dans 250 ml d'eau.",
+      "image": "images/produits/bissap-slimming-powder.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Tisane Minceur",
+      "category": "Minceur",
+      "description": "Tisane minceur à l'hibiscus, au clou de girofle et à la menthe.",
+      "image": "images/produits/tisane-minceur.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Bissap Feuille 100 g",
+      "category": "Minceur",
+      "description": "Riche en vitamine C. Préparation : 1 L de jus avec 100 g, bouillir 10 minutes.",
+      "image": "images/produits/bissap-feuille.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Infusion Wass Detox 100 g",
+      "category": "Minceur",
+      "description": "Gingembre, moringa, baobab : énergie, digestion, immunité. Infuser 5 à 10 minutes.",
+      "image": "images/produits/infusion-wass-detox.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Kinkéliba 50 g",
+      "category": "Minceur",
+      "description": "Combretum Micranthum : digestion et bien-être. Infuser 3 à 5 minutes, citronnelle ou menthe.",
+      "image": "images/produits/kinkeliba.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Sirop de Bissap",
+      "category": "Minceur",
+      "description": "Sirop JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/sirop-bissap.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Sirop au Gingembre",
+      "category": "Minceur",
+      "description": "Sirop JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/sirop-gingembre.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Sirop de Tamarin",
+      "category": "Minceur",
+      "description": "Sirop JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/sirop-tamarin.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Fessy",
+      "category": "Formes",
+      "description": "Sirop bassin et fesses, 100 % naturel.",
+      "image": "images/produits/fessy.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Sirop Essence Féminine",
+      "category": "Formes",
+      "description": "Sirop JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/sirop-essence-feminine.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Laïdour",
+      "category": "Formes",
+      "description": "Produit JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/laidour.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Cristaux de Menthe",
+      "category": "Soins & bien-être",
+      "description": "Produit JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/cristaux-menthe.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Savon au Curcuma",
+      "category": "Soins & bien-être",
+      "description": "Savon JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/savon-curcuma.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Savon Nila Bleu",
+      "category": "Soins & bien-être",
+      "description": "Savon JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/savon-nila-bleu.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Debbitone Savon Miel",
+      "category": "Soins & bien-être",
+      "description": "Savon au miel JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/debbitone-savon-miel.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Savon au Mbeurbeuf",
+      "category": "Soins & bien-être",
+      "description": "Savon JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/savon-mbeurbeuf.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Savon à la Carotte",
+      "category": "Soins & bien-être",
+      "description": "Savon JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/savon-carotte.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Huile Dartrier",
+      "category": "Cheveux afro",
+      "description": "Huile JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/huile-dartrier.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Huile de Nigelle",
+      "category": "Cheveux afro",
+      "description": "Huile JR Signature, étiquette refaite en JR Signature.",
+      "image": "images/produits/huile-nigelle.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "Bim Slimming",
+      "category": "Minceur",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/bim-slimming.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Bim Activ Coupe-Faim",
+      "category": "Minceur",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/bim-activ-coupe-faim.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Slimming Activ",
+      "category": "Minceur",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/slimming-activ.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Éclair Coupe-Faim",
+      "category": "Minceur",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/eclair-coupe-faim.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Gamme Minceur Complète",
+      "category": "Minceur",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/gamme-minceur-complete.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Kit Patch Minceur",
+      "category": "Minceur",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/kit-patch-minceur.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Kit Ventre Plat",
+      "category": "Minceur",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/kit-ventre-plat.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Ferticlean",
+      "category": "Soins & bien-être",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/ferticlean.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Crème Miracle",
+      "category": "Formes",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/creme-miracle.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Kit Booster",
+      "category": "Formes",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/kit-booster.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Kits Volume & Galbe",
+      "category": "Formes",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/kits-volume-galbe.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Pack Slimming Fessier",
+      "category": "Formes",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/pack-slimming-fessier.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Sirop 3 en 1",
+      "category": "Formes",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/sirop-3-en-1.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Sirop Prise de Poids",
+      "category": "Formes",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/sirop-prise-de-poids.svg",
+      "priceLabel": null,
+      "nouveau": false
+    },
+    {
+      "name": "Kit Intime Mon Yoni",
+      "category": "Soins & bien-être",
+      "description": "Produit JR Signature, disponible sur commande.",
+      "image": "images/produits/kit-intime-mon-yoni.svg",
+      "priceLabel": null,
+      "nouveau": false
+    }
+  ],
+  "site": "https://jrsignature.github.io/"
+}
