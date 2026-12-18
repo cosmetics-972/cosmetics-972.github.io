@@ -347,4 +347,31 @@ return "<article style='background:#fff;color:#1c0a13;border-radius:16px;overflo
 var h=document.querySelector("header");if(h&&h.parentNode)h.parentNode.insertBefore(sec,h.nextSibling);else document.body.insertBefore(sec,document.body.firstChild);
 }).catch(function(){});})();
 </script>
+
+<!-- Popup -10% BIENVENUE10 hors promos (18 dec 2026) -->
+<div id="jr-popup-bienvenue10" role="dialog" aria-modal="true" aria-label="-10 pour cent sur ta première commande hors promos" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(30,10,20,.55);align-items:center;justify-content:center;padding:18px;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif">
+  <div style="position:relative;max-width:400px;width:100%;background:linear-gradient(160deg,#fff7f9,#ffe3ee);color:#5a2438;border:2px solid #b8860b;border-radius:22px;padding:34px 26px 26px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);box-sizing:border-box">
+    <button type="button" data-jr-popup-close aria-label="Fermer" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:26px;line-height:1;color:#5a2438;cursor:pointer">&times;</button>
+    <div style="font-size:15px;letter-spacing:3px;color:#b8860b;font-weight:bold">BIENVENUE</div>
+    <div style="font-size:52px;font-weight:bold;color:#c2185b;margin:8px 0 2px">-10 %</div>
+    <div style="font-size:19px;font-weight:bold;margin-bottom:10px">DE RÉDUCTION</div>
+    <p style="font-size:16px;line-height:1.5;margin:0 0 16px">Sur ta première commande,<br><strong>hors promos et offres spéciales</strong></p>
+    <div style="display:inline-block;border:2px dashed #b8860b;border-radius:12px;padding:10px 22px;font-size:22px;font-weight:bold;letter-spacing:2px;margin-bottom:20px">BIENVENUE10</div>
+    <br>
+    <a href="https://wa.me/596696058325?text=Bonjour%2C%20je%20profite%20de%20-10%20%25%20sur%20ma%20premi%C3%A8re%20commande%20hors%20promos%20avec%20le%20code%20BIENVENUE10." target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(90deg,#e91e63,#c2185b);color:#fff;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 26px;border-radius:999px">J'en profite sur WhatsApp</a>
+    <br>
+    <button type="button" data-jr-popup-close style="background:none;border:none;color:#5a2438;text-decoration:underline;font-size:15px;margin-top:16px;cursor:pointer;font-family:inherit">Non, merci</button>
+    <p style="font-size:12px;opacity:.75;margin:14px 0 0">Non cumulable avec les promos, offres spéciales et autres codes.</p>
+  </div>
+</div>
+<script>
+(function(){try{if(localStorage.getItem('jr_bienvenue10_closed')==='1')return;}catch(e){}
+var p=document.getElementById('jr-popup-bienvenue10');if(!p)return;
+setTimeout(function(){p.style.display='flex';},900);
+function close(){p.style.display='none';try{localStorage.setItem('jr_bienvenue10_closed','1');}catch(e){}}
+p.querySelectorAll('[data-jr-popup-close]').forEach(function(b){b.addEventListener('click',close);});
+p.addEventListener('click',function(e){if(e.target===p)close();});
+})();
+</script>
+<!-- /Popup -10% BIENVENUE10 -->
 </body></html>
