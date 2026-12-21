@@ -411,7 +411,7 @@ function estDigital(carte){
   var t=titre?titre.textContent:'';
   var tout=carte.textContent||'';
   if(/e-?book/i.test(t))return true;
-  if(/(programme|guide)/i.test(t)&&/(pdf|numérique|numerique)/i.test(tout))return true;
+  if(/(programme|guide)/i.test(t)&&/(e-?book|pdf|numérique|numerique)/i.test(tout))return true;
   return false;
 }
 function ajouter(carte,lien){
@@ -439,12 +439,12 @@ function traiter(){
     for(var niveau=0;noeud&&niveau<7;niveau++,noeud=noeud.parentElement){
       if(!/^(DIV|ARTICLE|LI)$/.test(noeud.tagName))continue;
       var titres=noeud.querySelectorAll('h2,h3,h4');
+      if(titres.length>1)break;
       var texte=noeud.textContent||'';
       if(titres.length===1&&texte.length<3000&&(/\d+[.,]\d{2}\s*€/.test(texte)||/prix/i.test(texte))){
         ajouter(noeud,lien);
         break;
       }
-      if(titres.length>1)break;
     }
   });
 }
