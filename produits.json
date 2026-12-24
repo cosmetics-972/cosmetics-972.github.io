@@ -268,12 +268,36 @@
       "nouveau": false
     },
     {
-      "name": "Ferticlean",
+      "name": "JR Équilibre Vital Nettoyage",
       "category": "Soins & bien-être",
-      "description": "Produit JR Signature, disponible sur commande.",
+      "description": "Routine bien-être au quotidien, à intégrer avec régularité et douceur. Prix et conseils sur WhatsApp 0696 058325.",
       "image": "images/produits/ferticlean.svg",
       "priceLabel": null,
-      "nouveau": false
+      "nouveau": true
+    },
+    {
+      "name": "JR Équilibre Vital Hormonal",
+      "category": "Soins & bien-être",
+      "description": "Routine bien-être féminin au quotidien, avec régularité et douceur. Prix et conseils sur WhatsApp 0696 058325.",
+      "image": "images/produits/ferticlean.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "JR Équilibre Vital Ovulation",
+      "category": "Soins & bien-être",
+      "description": "Routine bien-être féminin, pensée pour accompagner ton rythme au quotidien. Prix et conseils sur WhatsApp 0696 058325.",
+      "image": "images/produits/ferticlean.svg",
+      "priceLabel": null,
+      "nouveau": true
+    },
+    {
+      "name": "JR Équilibre Vital Homme",
+      "category": "Soins & bien-être",
+      "description": "Routine bien-être masculin au quotidien, avec régularité. Prix et conseils sur WhatsApp 0696 058325.",
+      "image": "images/produits/ferticlean.svg",
+      "priceLabel": null,
+      "nouveau": true
     },
     {
       "name": "Crème Miracle",
