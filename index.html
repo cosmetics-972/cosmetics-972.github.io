@@ -670,13 +670,11 @@ function init(){siteShare();addButtons(document);
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
 </script>
-<!-- MUSE-RECHERCHE-PRODUITS-V2-THEME-FUCHSIA-OR -->
+<!-- MUSE-RECHERCHE-PRODUITS-V3-RESULTATS-VISIBLES -->
 <style>
 :root{--jr-fuchsia:#c2187a;--jr-fuchsia-dark:#8e0e57;--jr-gold:#d4af37;--jr-cream:#fff7fb}
 body{background:linear-gradient(180deg,#fff0f7 0,#fffaf0 320px,#fff7fb 100%)!important;color:#2b1220!important}
 h1,h2{color:var(--jr-fuchsia-dark)!important}
-h1{letter-spacing:.02em}
-a{color:var(--jr-fuchsia-dark)}
 .jr-card{border:2px solid #f3c6dc!important;box-shadow:0 10px 28px rgba(194,24,122,.14)!important;border-radius:22px!important}
 .jr-card h3{color:var(--jr-fuchsia-dark)!important}
 .jr-price-top{color:var(--jr-fuchsia)!important}
@@ -687,8 +685,13 @@ a{color:var(--jr-fuchsia-dark)}
 #muse-recherche-input{flex:1;min-width:0;font-size:17px;padding:13px 16px;border:2px solid var(--jr-gold);border-radius:999px;background:#fff;color:#2b1220;outline:none;-webkit-appearance:none;appearance:none}
 #muse-recherche-input:focus{box-shadow:0 0 0 4px rgba(212,175,55,.55)}
 #muse-recherche-clear{flex:0 0 auto;font-size:15px;font-weight:800;padding:13px 18px;border:2px solid var(--jr-gold);border-radius:999px;background:var(--jr-gold);color:#3a2400;cursor:pointer}
-#muse-recherche-info{font-size:14px;font-weight:700;margin:7px 2px 0;color:#ffe9f4;min-height:18px}
-.mr-hidden{display:none!important}
+#muse-recherche-info{font-size:15px;font-weight:800;margin:7px 2px 0;color:#fff;min-height:18px}
+.mr-hidden,.mr-promo-hidden,.mr-section-hidden{display:none!important}
+/* Popup bienvenue : jamais bloquante pendant la recherche, affichée seulement après délai par le script V3 */
+#jr-popup-bienvenue10{display:none!important}
+body.mr-popup-allowed #jr-popup-bienvenue10{display:flex!important}
+body.mr-popup-closed #jr-popup-bienvenue10,body.mr-searching #jr-popup-bienvenue10{display:none!important}
+#jr-popup-bienvenue10 [data-jr-popup-close]{min-width:48px;min-height:48px}
 </style>
 <script>
 (function(){
@@ -699,42 +702,79 @@ function init(){
  bar.innerHTML='<div class="mr-inner"><label for="muse-recherche-input">🔎 Rechercher un produit</label><div class="mr-row"><input id="muse-recherche-input" type="text" inputmode="search" enterkeyhint="search" placeholder="Écris le nom du produit… (ex : creme gingembre)" aria-label="Rechercher un produit" autocomplete="off" autocapitalize="none"><button id="muse-recherche-clear" type="button">Effacer</button></div><p id="muse-recherche-info" aria-live="polite"></p></div>';
  document.body.insertBefore(bar,document.body.firstChild);
  var input=document.getElementById('muse-recherche-input'),info=document.getElementById('muse-recherche-info'),clear=document.getElementById('muse-recherche-clear');
- var SEL='.jr-card,.fj-card,.product-card,.product-item,.shop-item,.produit,.product,[data-product]';
- var cache=null;
+ var SEL='.jr-card,.fj-card,.product-card,.product-item,.shop-item,.produit,.product,[data-product],article';
+ var PROMO='#frais-livraison-banner,#jr-noel-2026,#jr-menu-objectif,#jr-bandeau-commande,body>header';
+ var cache=null,wasSearching=false;
  function cards(){
    if(cache&&cache.length&&document.body.contains(cache[0].el))return cache;
    var els=Array.prototype.slice.call(document.querySelectorAll(SEL));
    cache=els.filter(function(el){
      if(bar.contains(el)||el.closest('header,footer,nav'))return false;
+     if(el.querySelector&&el.querySelector('.jr-card'))return false;
      var t=(el.textContent||'').trim();
+     if(el.tagName==='ARTICLE'&&t.indexOf('€')===-1)return false;
      return t.length>=5&&t.length<=4000&&(t.indexOf('€')>-1||el.querySelector('img')||el.querySelector('a[href*="wa.me"]'));
    }).map(function(el){return{el:el,hay:norm((el.getAttribute('data-name')||'')+' '+el.textContent)};});
    return cache;
  }
- function apply(){
-   var q=norm(input.value).trim(),tokens=q?q.split(/\s+/):[],list=cards(),shown=0;
+ function apply(scroll){
+   var q=norm(input.value).trim(),tokens=q?q.split(/\s+/):[],list=cards(),shown=0,first=null;
    for(var i=0;i<list.length;i++){
      var ok=true;
      for(var j=0;j<tokens.length;j++){if(list[i].hay.indexOf(tokens[j])===-1){ok=false;break;}}
      list[i].el.classList.toggle('mr-hidden',!ok);
      if(list[i].el.style.display==='none'&&ok)list[i].el.style.removeProperty('display');
-     if(ok)shown++;
+     if(ok){shown++;if(!first)first=list[i].el;}
    }
-   info.textContent=!q?(list.length+' produit(s) sur cette page — écris un mot pour filtrer.'):(shown?shown+' résultat(s) pour « '+input.value.trim()+' ».':'Aucun produit trouvé pour « '+input.value.trim()+' ». Essaie un autre mot ou touche Effacer.');
+   var searching=!!q;
+   /* Masquer aussi les articles non-produits (étapes, infos) pendant la recherche */
+   var visibleSet=new Set(list.filter(function(x){return !x.el.classList.contains('mr-hidden');}).map(function(x){return x.el;}));
+   document.querySelectorAll('article').forEach(function(a){a.classList.toggle('mr-hidden',searching&&!visibleSet.has(a));});
+   document.body.classList.toggle('mr-searching',searching);
+   /* Masquer bandeaux promo / Noël / objectifs / hero pendant la recherche */
+   document.querySelectorAll(PROMO).forEach(function(el){el.classList.toggle('mr-promo-hidden',searching);});
+   /* Masquer les sections sans aucun résultat visible */
+   document.querySelectorAll('section').forEach(function(sec){
+     if(!searching){sec.classList.remove('mr-section-hidden');return;}
+     var hasCard=sec.querySelector(SEL);
+     if(!hasCard)return;
+     var visible=Array.prototype.some.call(sec.querySelectorAll(SEL),function(el){return !el.classList.contains('mr-hidden');});
+     sec.classList.toggle('mr-section-hidden',!visible);
+   });
+   info.textContent=!q?(list.length+' produit(s) sur cette page — écris un mot pour filtrer.'):(shown?('✅ '+shown+' résultat(s) pour « '+input.value.trim()+' » — produits juste en dessous 👇'):'Aucun produit trouvé pour « '+input.value.trim()+' ». Essaie un autre mot ou touche Effacer.');
+   if(searching&&first&&(scroll||!wasSearching)){
+     var y=first.getBoundingClientRect().top+window.pageYOffset-bar.offsetHeight-10;
+     window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+   }
+   wasSearching=searching;
  }
  var t=null;
- input.addEventListener('input',function(){clearTimeout(t);t=setTimeout(apply,120);});
- input.addEventListener('keyup',function(){clearTimeout(t);t=setTimeout(apply,120);});
- clear.addEventListener('click',function(){input.value='';apply();input.focus();});
+ input.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){apply(false);},100);});
+ input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();apply(true);input.blur();}});
+ clear.addEventListener('click',function(){input.value='';apply(false);window.scrollTo({top:0,behavior:'smooth'});input.focus();});
  var obsT=null,obs=new MutationObserver(function(muts){
    if(!muts.some(function(m){return !bar.contains(m.target);} ))return;
-   clearTimeout(obsT);obsT=setTimeout(function(){cache=null;apply();},600);
+   clearTimeout(obsT);obsT=setTimeout(function(){cache=null;apply(false);},600);
  });
  obs.observe(document.body,{childList:true,subtree:true});
- apply();setTimeout(function(){cache=null;apply();},1500);
+ apply(false);setTimeout(function(){cache=null;apply(false);},1500);
+ /* Popup -10% : retardée 15s, jamais si recherche en cours ou champ actif, fermeture facile mémorisée */
+ var popup=document.getElementById('jr-popup-bienvenue10');
+ if(popup){
+   var closed=false;try{closed=localStorage.getItem('jr_bienvenue10_closed')==='1';}catch(e){}
+   if(closed)document.body.classList.add('mr-popup-closed');
+   popup.querySelectorAll('[data-jr-popup-close]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.add('mr-popup-closed');document.body.classList.remove('mr-popup-allowed');try{localStorage.setItem('jr_bienvenue10_closed','1');}catch(e){}});});
+   popup.addEventListener('click',function(e){if(e.target===popup){document.body.classList.add('mr-popup-closed');document.body.classList.remove('mr-popup-allowed');try{localStorage.setItem('jr_bienvenue10_closed','1');}catch(err){}}});
+   function tryShow(){
+     if(document.body.classList.contains('mr-popup-closed'))return;
+     if(input.value.trim()||document.activeElement===input){setTimeout(tryShow,10000);return;}
+     document.body.classList.add('mr-popup-allowed');
+   }
+   if(!closed)setTimeout(tryShow,15000);
+ }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<!-- /MUSE-RECHERCHE-PRODUITS-V2-THEME-FUCHSIA-OR -->
+<!-- /MUSE-RECHERCHE-PRODUITS-V3-RESULTATS-VISIBLES -->
 </body></html>
