@@ -670,77 +670,118 @@ function init(){siteShare();addButtons(document);
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
 </script>
-<!-- MUSE-RECHERCHE-PRODUITS-V3-RESULTATS-VISIBLES -->
+<!-- MUSE-RECHERCHE-PRODUITS-V4-CARTES-PHOTOS-PAIEMENT -->
 <style>
-:root{--jr-fuchsia:#c2187a;--jr-fuchsia-dark:#8e0e57;--jr-gold:#d4af37;--jr-cream:#fff7fb}
+:root{--jr-fuchsia:#c2187a;--jr-fuchsia-dark:#8e0e57;--jr-gold:#d4af37}
 body{background:linear-gradient(180deg,#fff0f7 0,#fffaf0 320px,#fff7fb 100%)!important;color:#2b1220!important}
 h1,h2{color:var(--jr-fuchsia-dark)!important}
 .jr-card{border:2px solid #f3c6dc!important;box-shadow:0 10px 28px rgba(194,24,122,.14)!important;border-radius:22px!important}
 .jr-card h3{color:var(--jr-fuchsia-dark)!important}
 .jr-price-top{color:var(--jr-fuchsia)!important}
-#muse-recherche-bar{position:sticky;top:0;z-index:99990;background:linear-gradient(90deg,#8e0e57,#c2187a 55%,#e754a8);border-bottom:3px solid var(--jr-gold);padding:12px;box-shadow:0 4px 16px rgba(142,14,87,.35);font-family:inherit}
+#muse-recherche-bar{position:sticky;top:0;z-index:99990;background:linear-gradient(90deg,#8e0e57,#c2187a 55%,#e754a8);border-bottom:3px solid var(--jr-gold);padding:12px;box-shadow:0 4px 16px rgba(142,14,87,.35)}
 #muse-recherche-bar .mr-inner{max-width:760px;margin:0 auto}
 #muse-recherche-bar label{display:block;font-weight:800;font-size:16px;margin:0 0 7px;color:#fff}
 #muse-recherche-bar .mr-row{display:flex;gap:8px}
 #muse-recherche-input{flex:1;min-width:0;font-size:17px;padding:13px 16px;border:2px solid var(--jr-gold);border-radius:999px;background:#fff;color:#2b1220;outline:none;-webkit-appearance:none;appearance:none}
-#muse-recherche-input:focus{box-shadow:0 0 0 4px rgba(212,175,55,.55)}
 #muse-recherche-clear{flex:0 0 auto;font-size:15px;font-weight:800;padding:13px 18px;border:2px solid var(--jr-gold);border-radius:999px;background:var(--jr-gold);color:#3a2400;cursor:pointer}
 #muse-recherche-info{font-size:15px;font-weight:800;margin:7px 2px 0;color:#fff;min-height:18px}
-.mr-hidden,.mr-promo-hidden,.mr-section-hidden{display:none!important}
-/* Popup bienvenue : jamais bloquante pendant la recherche, affichée seulement après délai par le script V3 */
+.mr-hidden{display:none!important}
 #jr-popup-bienvenue10{display:none!important}
 body.mr-popup-allowed #jr-popup-bienvenue10{display:flex!important}
 body.mr-popup-closed #jr-popup-bienvenue10,body.mr-searching #jr-popup-bienvenue10{display:none!important}
-#jr-popup-bienvenue10 [data-jr-popup-close]{min-width:48px;min-height:48px}
+.mr-photo{height:300px;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#fff7f9;border-radius:16px;margin-bottom:14px}
+.mr-card-img{display:block!important;width:100%!important;max-width:420px;height:auto;min-height:180px;object-fit:contain;background:#fff;border-radius:16px;margin:0 auto 14px}
+.mr-pay{margin:14px 0 4px;text-align:center}
+.mr-pay a{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 18px;margin:4px}
+.mr-pay .mr-sumup{background:#b3125f;color:#fff}
+.mr-pay .mr-spliti{background:#b8860b;color:#fff;font-size:14px;padding:9px 14px}
+.mr-pay small{display:block;color:#555;font-size:12px;margin-top:6px;line-height:1.5}
 </style>
 <script>
 (function(){
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae');}
+var SUMUP='https://pay.sumup.com/b2c/QXPGKQU5';
+var SPLITI=[['Splitipay 2 fois · 200 €','https://splitipay.com/app/pay/?ref=d2841bf5ba24'],['3 fois · 300 €','https://splitipay.com/app/pay/?ref=80f24fbe7a13'],['4 fois · 400 €','https://splitipay.com/app/pay/?ref=a4a054a82ba4']];
 function init(){
  if(document.getElementById('muse-recherche-bar'))return;
  var bar=document.createElement('div');bar.id='muse-recherche-bar';
  bar.innerHTML='<div class="mr-inner"><label for="muse-recherche-input">🔎 Rechercher un produit</label><div class="mr-row"><input id="muse-recherche-input" type="text" inputmode="search" enterkeyhint="search" placeholder="Écris le nom du produit… (ex : creme gingembre)" aria-label="Rechercher un produit" autocomplete="off" autocapitalize="none"><button id="muse-recherche-clear" type="button">Effacer</button></div><p id="muse-recherche-info" aria-live="polite"></p></div>';
  document.body.insertBefore(bar,document.body.firstChild);
  var input=document.getElementById('muse-recherche-input'),info=document.getElementById('muse-recherche-info'),clear=document.getElementById('muse-recherche-clear');
- var SEL='.jr-card,.fj-card,.product-card,.product-item,.shop-item,.produit,.product,[data-product],article';
- var PROMO='#frais-livraison-banner,#jr-noel-2026,#jr-menu-objectif,#jr-bandeau-commande,body>header';
  var cache=null,wasSearching=false;
+ function isCard(el){
+   if(bar.contains(el)||el.closest('header,footer,nav'))return false;
+   if(el.id==='jr-popup-bienvenue10'||el.closest('#jr-popup-bienvenue10'))return false;
+   var h=el.querySelector(':scope > h3,:scope > h4,:scope > div > h3,:scope > div > h4');
+   var strong=el.classList&&(el.classList.contains('jr-card')||el.classList.contains('fj-card')||el.classList.contains('product')||el.classList.contains('product-card'));
+   if(!h&&!strong)return false;
+   var t=(el.textContent||'').trim();
+   if(t.length<10||t.length>3500)return false;
+   if(t.indexOf('€')===-1)return false;
+   if(!el.querySelector('a[href*="wa.me"],a[href*="pay.sumup.com"]'))return false;
+   return true;
+ }
  function cards(){
    if(cache&&cache.length&&document.body.contains(cache[0].el))return cache;
-   var els=Array.prototype.slice.call(document.querySelectorAll(SEL));
-   cache=els.filter(function(el){
-     if(bar.contains(el)||el.closest('header,footer,nav'))return false;
-     if(el.querySelector&&el.querySelector('.jr-card'))return false;
-     var t=(el.textContent||'').trim();
-     if(el.tagName==='ARTICLE'&&t.indexOf('€')===-1)return false;
-     return t.length>=5&&t.length<=4000&&(t.indexOf('€')>-1||el.querySelector('img')||el.querySelector('a[href*="wa.me"]'));
-   }).map(function(el){return{el:el,hay:norm((el.getAttribute('data-name')||'')+' '+el.textContent)};});
+   var els=Array.prototype.slice.call(document.querySelectorAll('.jr-card,.fj-card,.product-card,.product-item,.shop-item,.produit,.product,[data-product],article,div,li'));
+   var cand=els.filter(isCard);
+   /* garder seulement les plus petites cartes : retirer tout ancêtre d'une autre carte */
+   cand=cand.filter(function(el){return !cand.some(function(o){return o!==el&&el.contains(o);});});
+   cache=cand.map(function(el){
+     var h=el.querySelector('h3,h4');
+     return {el:el,title:h?h.textContent.replace(/\s+/g,' ').trim():'',hay:norm((el.getAttribute('data-name')||'')+' '+(h?h.textContent:'')+' '+el.textContent)};
+   });
+   decorate();
    return cache;
  }
- function apply(scroll){
-   var q=norm(input.value).trim(),tokens=q?q.split(/\s+/):[],list=cards(),shown=0,first=null;
-   for(var i=0;i<list.length;i++){
-     var ok=true;
-     for(var j=0;j<tokens.length;j++){if(list[i].hay.indexOf(tokens[j])===-1){ok=false;break;}}
-     list[i].el.classList.toggle('mr-hidden',!ok);
-     if(list[i].el.style.display==='none'&&ok)list[i].el.style.removeProperty('display');
-     if(ok){shown++;if(!first)first=list[i].el;}
-   }
-   var searching=!!q;
-   /* Masquer aussi les articles non-produits (étapes, infos) pendant la recherche */
-   var visibleSet=new Set(list.filter(function(x){return !x.el.classList.contains('mr-hidden');}).map(function(x){return x.el;}));
-   document.querySelectorAll('article').forEach(function(a){a.classList.toggle('mr-hidden',searching&&!visibleSet.has(a));});
-   document.body.classList.toggle('mr-searching',searching);
-   /* Masquer bandeaux promo / Noël / objectifs / hero pendant la recherche */
-   document.querySelectorAll(PROMO).forEach(function(el){el.classList.toggle('mr-promo-hidden',searching);});
-   /* Masquer les sections sans aucun résultat visible */
-   document.querySelectorAll('section').forEach(function(sec){
-     if(!searching){sec.classList.remove('mr-section-hidden');return;}
-     var hasCard=sec.querySelector(SEL);
-     if(!hasCard)return;
-     var visible=Array.prototype.some.call(sec.querySelectorAll(SEL),function(el){return !el.classList.contains('mr-hidden');});
-     sec.classList.toggle('mr-section-hidden',!visible);
+ function photoClass(title){
+   var t=norm(title);
+   if(/minceur|slim|detox|ventre|brul|coupe|the |lotus|gingembre/.test(t))return 'jr14-capminceur';
+   if(/forme|fesse|hanche|bbl|maca|fenugrec|sirop|compote|poids|galbe|poitrine/.test(t))return 'jr14-capformes';
+   return 'jr14-capbien';
+ }
+ function decorate(){
+   cache.forEach(function(c){
+     var el=c.el;
+     /* Photo : si aucune image ni fond produit, ajouter la photo du bon type */
+     if(!el.querySelector('img,[class*="jr14-"],.mr-photo')){
+       var ph=document.createElement('div');ph.className='mr-photo '+photoClass(c.title);
+       ph.setAttribute('role','img');ph.setAttribute('aria-label',c.title);
+       el.insertBefore(ph,el.firstChild);
+     }
+     el.querySelectorAll('img').forEach(function(img){img.classList.add('mr-card-img');img.loading='eager';img.decoding='async';});
+     /* Paiement sous chaque produit JR */
+     if(!el.querySelector('.mr-pay')){
+       var pay=document.createElement('div');pay.className='mr-pay';
+       var html='<a class="mr-sumup" href="'+SUMUP+'" target="_blank" rel="noopener">💳 Payer SumUp JR</a><br>';
+       if(!el.querySelector('a[href*="splitipay.com"]'))SPLITI.forEach(function(x){html+='<a class="mr-spliti" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>';});
+       html+='<small>Paiement en plusieurs fois Splitipay selon éligibilité, dès 100 € par mensualité. Pour un panier au montant exact, demande ton lien sur WhatsApp.</small>';
+       pay.innerHTML=html;el.appendChild(pay);
+     }
    });
+ }
+ function apply(scroll){
+   var q=norm(input.value).trim(),tokens=q?q.split(/\s+/):[],list=cards(),first=null;
+   list.forEach(function(c){
+     var ok=tokens.every(function(tok){return c.hay.indexOf(tok)>-1;});
+     c.el.classList.toggle('mr-hidden',!ok);
+     if(ok&&!first)first=c.el;
+   });
+   var searching=!!q;
+   document.body.classList.toggle('mr-searching',searching);
+   /* Masquer sections/blocs parents sans carte visible, et bandeaux pendant la recherche */
+   document.querySelectorAll('section,details,footer').forEach(function(sec){
+     if(!searching){sec.classList.remove('mr-hidden');return;}
+     var hasVisible=list.some(function(c){return sec.contains(c.el)&&!c.el.classList.contains('mr-hidden');});
+     sec.classList.toggle('mr-hidden',!hasVisible);
+   });
+   document.querySelectorAll('#frais-livraison-banner,#jr-noel-2026,#jr-menu-objectif,#jr-bandeau-commande,body>header').forEach(function(el){el.classList.toggle('mr-hidden',searching);});
+   /* Compteur = cartes réellement visibles */
+   var shown=list.filter(function(c){
+     if(c.el.classList.contains('mr-hidden'))return false;
+     var sec=c.el.closest('section,details,footer');
+     return !(sec&&sec.classList.contains('mr-hidden'));
+   }).length;
    info.textContent=!q?(list.length+' produit(s) sur cette page — écris un mot pour filtrer.'):(shown?('✅ '+shown+' résultat(s) pour « '+input.value.trim()+' » — produits juste en dessous 👇'):'Aucun produit trouvé pour « '+input.value.trim()+' ». Essaie un autre mot ou touche Effacer.');
    if(searching&&first&&(scroll||!wasSearching)){
      var y=first.getBoundingClientRect().top+window.pageYOffset-bar.offsetHeight-10;
@@ -754,17 +795,17 @@ function init(){
  clear.addEventListener('click',function(){input.value='';apply(false);window.scrollTo({top:0,behavior:'smooth'});input.focus();});
  var obsT=null,obs=new MutationObserver(function(muts){
    if(!muts.some(function(m){return !bar.contains(m.target);} ))return;
-   clearTimeout(obsT);obsT=setTimeout(function(){cache=null;apply(false);},600);
+   /* ignorer nos propres ajouts photo/paiement */
+   if(muts.every(function(m){return m.target.classList&&(m.target.classList.contains('mr-pay')||m.target.classList.contains('mr-photo'));}))return;
+   clearTimeout(obsT);obsT=setTimeout(function(){var old=cache;cache=null;cards();if(cache&&old&&cache.length===old.length){apply(false);}else{apply(false);}},800);
  });
  obs.observe(document.body,{childList:true,subtree:true});
- apply(false);setTimeout(function(){cache=null;apply(false);},1500);
- /* Popup -10% : retardée 15s, jamais si recherche en cours ou champ actif, fermeture facile mémorisée */
+ apply(false);setTimeout(function(){cache=null;apply(false);},1800);
  var popup=document.getElementById('jr-popup-bienvenue10');
  if(popup){
    var closed=false;try{closed=localStorage.getItem('jr_bienvenue10_closed')==='1';}catch(e){}
    if(closed)document.body.classList.add('mr-popup-closed');
    popup.querySelectorAll('[data-jr-popup-close]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.add('mr-popup-closed');document.body.classList.remove('mr-popup-allowed');try{localStorage.setItem('jr_bienvenue10_closed','1');}catch(e){}});});
-   popup.addEventListener('click',function(e){if(e.target===popup){document.body.classList.add('mr-popup-closed');document.body.classList.remove('mr-popup-allowed');try{localStorage.setItem('jr_bienvenue10_closed','1');}catch(err){}}});
    function tryShow(){
      if(document.body.classList.contains('mr-popup-closed'))return;
      if(input.value.trim()||document.activeElement===input){setTimeout(tryShow,10000);return;}
@@ -776,5 +817,5 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<!-- /MUSE-RECHERCHE-PRODUITS-V3-RESULTATS-VISIBLES -->
+<!-- /MUSE-RECHERCHE-PRODUITS-V4-CARTES-PHOTOS-PAIEMENT -->
 </body></html>
